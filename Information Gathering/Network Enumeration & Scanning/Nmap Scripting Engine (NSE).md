@@ -1,4 +1,20 @@
+---
+module: Information Gathering
+category: tool
+os: [linux]
+tags:
+  - cpts
+  - nmap
+  - nse
+  - scanning
+  - enumeration
+---
+
+# Nmap Scripting Engine (NSE)
+
 The Nmap Scripting Engine (NSE) is another handy feature of Nmap. It provides us with the possibility to create scripts in Lua for interaction with certain services. There are a total of 14 categories into which these scripts can be divided:
+
+## Script Categories
 
 | Category | Description |
 | :--- | :--- |
@@ -17,3 +33,27 @@ The Nmap Scripting Engine (NSE) is another handy feature of Nmap. It provides us
 | **version** | Extension for service detection. |
 | **vuln** | Identification of specific vulnerabilities. |
 
+## Usage Examples
+
+Run default scripts:
+
+```bash
+sudo nmap <TARGET_IP> -sC
+```
+
+Run scripts from a specific category:
+
+```bash
+sudo nmap <TARGET_IP> --script <CATEGORY>
+```
+
+Run specific scripts:
+
+```bash
+sudo nmap <TARGET_IP> --script <SCRIPT_NAME>
+```
+
+## Related Notes
+
+- [[Nmap Cheetsheet]]
+- [[Firewall & IDS, IPS Evasion]]
