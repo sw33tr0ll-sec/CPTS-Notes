@@ -1,3 +1,20 @@
+---
+module: Password Attacks
+category: cheatsheet
+os: [linux]
+tags:
+  - cpts
+  - password-attacks
+  - linux
+  - credential-hunting
+  - cracking
+  - mimipenguin
+  - lazagne
+---
+
+# Linux Password Attacks Cheatsheet
+
+Reference for extracting and cracking Linux credentials, hunting for secrets in files/configs/logs, and recovering credentials from memory and browsers.
 
 ## Cracking Linux Credentials
 
@@ -16,7 +33,8 @@ Crack the combined hashes offline with `hashcat` (mode `1800` targets SHA-512 cr
 hashcat -m 1800 -a 0 /tmp/unshadowed.hashes rockyou.txt -o /tmp/unshadowed.cracked
 ```
 
- **Cleanup:** Remove temporary files in `/tmp` (`/tmp/passwd.bak`, `/tmp/shadow.bak`, `/tmp/unshadowed.hashes`, `/tmp/unshadowed.cracked`) after finishing your session.
+> [!warning]
+> **Cleanup:** Remove temporary files in `/tmp` (`/tmp/passwd.bak`, `/tmp/shadow.bak`, `/tmp/unshadowed.hashes`, `/tmp/unshadowed.cracked`) after finishing your session.
 
 ## Credential Hunting in Linux
 
@@ -91,20 +109,20 @@ tail -n 20 /home/*/.bash* 2>/dev/null
 
 Service and system logs can expose authentication events, `sudo` activity, failed logins, or misconfigurations where secrets were logged in plain text.
 
-|**Log File**|**Typical Contents**|
-|---|---|
-|`/var/log/messages`|General system and service messages|
-|`/var/log/syslog`|System activity and daemon logs (Debian/Ubuntu)|
-|`/var/log/auth.log`|Authentication and authorization events (Debian/Ubuntu)|
-|`/var/log/secure`|Authentication and security events (RHEL/CentOS)|
-|`/var/log/boot.log`|System boot messages|
-|`/var/log/dmesg`|Kernel ring buffer, hardware, and driver messages|
-|`/var/log/kern.log`|Kernel warnings, errors, and logs|
-|`/var/log/faillog`|Failed login attempt records|
-|`/var/log/cron`|Cron daemon execution logs|
-|`/var/log/mail.log`|Mail server activity logs|
-|`/var/log/httpd`|Apache HTTP server logs (directory or log files)|
-|`/var/log/mysqld.log`|MySQL server logs|
+| **Log File** | **Typical Contents** |
+| --- | --- |
+| `/var/log/messages` | General system and service messages |
+| `/var/log/syslog` | System activity and daemon logs (Debian/Ubuntu) |
+| `/var/log/auth.log` | Authentication and authorization events (Debian/Ubuntu) |
+| `/var/log/secure` | Authentication and security events (RHEL/CentOS) |
+| `/var/log/boot.log` | System boot messages |
+| `/var/log/dmesg` | Kernel ring buffer, hardware, and driver messages |
+| `/var/log/kern.log` | Kernel warnings, errors, and logs |
+| `/var/log/faillog` | Failed login attempt records |
+| `/var/log/cron` | Cron daemon execution logs |
+| `/var/log/mail.log` | Mail server activity logs |
+| `/var/log/httpd` | Apache HTTP server logs (directory or log files) |
+| `/var/log/mysqld.log` | MySQL server logs |
 
 Inspect relevant log files manually to understand their format first, then filter for high-signal authentication and administrative keywords:
 
@@ -122,7 +140,7 @@ done
 
 ## Memory and Cache
 
-### [Mimipenguin](https://github.com/huntergregal/mimipenguin)
+### Mimipenguin
 
 [Mimipenguin](https://github.com/huntergregal/mimipenguin) extracts cleartext credentials from active Linux processes and memory segments. It requires root privileges:
 
@@ -130,7 +148,7 @@ done
 sudo python3 mimipenguin.py
 ```
 
-### [LaZagne](https://github.com/AlessandroZ/LaZagne)
+### LaZagne
 
 [LaZagne](https://github.com/AlessandroZ/LaZagne) retrieves stored credentials across multiple local sources, including OS keyrings (encrypted password stores protected by a master password or session unlock), applications, and browsers:
 
@@ -153,3 +171,9 @@ cat ~/.mozilla/firefox/*.default-release/logins.json 2>/dev/null | jq .
 python3 firefox_decrypt.py
 ```
 
+## References
+
+- [unshadow (John the Ripper)](https://github.com/pmittaldev/john-the-ripper/blob/master/src/unshadow.c)
+- [Mimipenguin](https://github.com/huntergregal/mimipenguin)
+- [LaZagne](https://github.com/AlessandroZ/LaZagne)
+- [Firefox Decrypt](https://github.com/unode/firefox_decrypt)

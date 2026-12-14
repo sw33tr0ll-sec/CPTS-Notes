@@ -1,3 +1,20 @@
+---
+module: Web
+category: cheatsheet
+os: [linux]
+tags:
+  - cpts
+  - web
+  - file-inclusion
+  - lfi
+  - rfi
+  - php
+  - path-traversal
+---
+
+# File Inclusion (LFI & RFI) Cheatsheet
+
+Quick reference for identifying, testing, and escalating local/remote file inclusion vulnerabilities in web applications, including path traversal, filter bypasses, PHP wrappers, and discovery workflows.
 
 ## 1. File Inclusion Functions & Capabilities
 
@@ -19,7 +36,8 @@
 | `@Html.Partial()`              | ✅                  | Template-dependent | ❌                        |
 | `Response.WriteFile()`         | ✅                  | ❌                  | ❌                        |
 
-> **Note:** Actual behavior depends on the language, framework, configuration, and implementation (This is only a partial list). In PHP, remote URL inclusion generally requires `allow_url_include` to be enabled. `require()` supports remote URLs under the same relevant configuration conditions as `include()`.
+> [!note]
+> Actual behavior depends on the language, framework, configuration, and implementation (this is only a partial list). In PHP, remote URL inclusion generally requires `allow_url_include` to be enabled. `require()` supports remote URLs under the same relevant configuration conditions as `include()`.
 
 ---
 
@@ -29,13 +47,13 @@
 
 Normal request:
 
-```
+```text
 http://example.com/?language=about.php
 ```
 
 Path traversal test:
 
-```
+```text
 http://example.com/?language=../../../../etc/passwd
 ```
 
@@ -43,13 +61,13 @@ http://example.com/?language=../../../../etc/passwd
 
 Example PHP code:
 
-```
+```php
 include("./languages/" . $_GET['language']);
 ```
 
 Potential test input:
 
-```
+```text
 ../../../../etc/passwd
 ```
 
@@ -59,7 +77,7 @@ The number of `../` sequences required depends on the application's working dire
 
 Example:
 
-```
+```php
 include("lang_" . $_GET['language']);
 ```
 
@@ -75,7 +93,7 @@ During an authorized test, determine whether the prefix can be bypassed using pa
 
 Example:
 
-```
+```php
 include($_GET['language'] . ".php");
 ```
 
@@ -87,8 +105,8 @@ When testing, check whether the application restricts file paths to an allowlist
 
 - **Null byte injection:** Older PHP versions (before PHP 5.3.4) could interpret `%00` as a string terminator in certain filesystem operations. This is a legacy technique and does not work as a general modern PHP bypass.
 
-```
-  /?language=/etc/passwd%00
+```text
+/?language=/etc/passwd%00
 ```
 
 - **Path truncation:** Some historical PHP versions had filename-length-related behavior that could truncate paths. Treat this as a legacy, version-dependent technique rather than a reliable modern bypass.
@@ -101,7 +119,7 @@ If an application removes traversal sequences only once, nested or overlapping s
 
 Examples to recognize during authorized testing:
 
-```
+```text
 ....//
 ..././
 ```
@@ -110,7 +128,7 @@ Examples to recognize during authorized testing:
 
 Test whether URL decoding occurs before or after validation:
 
-```
+```text
 %2e%2e%2f
 ```
 
@@ -120,7 +138,7 @@ Double encoding may also matter if the application or a proxy decodes input more
 
 Example application behavior:
 
-```
+```php
 include("languages/" . $_GET['language']);
 ```
 
@@ -136,33 +154,34 @@ PHP's `php://filter` wrapper can apply a filter to a resource before it is read.
 
 Example:
 
-```
+```bash
 curl 'http://example.com/?file=php://filter/convert.base64-encode/resource=index.php'
 ```
 
 If the application returns Base64-encoded source, decode it locally:
 
-```
+```bash
 echo '<BASE64_OUTPUT>' | base64 -d
 ```
 
 ### Wrapper Structure
 
-|Component|Purpose|
-|---|---|
-|`php://`|Accesses PHP I/O streams|
-|`php://filter/`|Applies filters to a stream|
-|`convert.base64-encode`|Encodes stream contents as Base64|
-|`resource=`|Specifies the target resource|
-|`read=`|Specifies read filters in a filter chain|
+| Component                  | Purpose                                    |
+| -------------------------- | ------------------------------------------ |
+| `php://`                   | Accesses PHP I/O streams                   |
+| `php://filter/`            | Applies filters to a stream                |
+| `convert.base64-encode`    | Encodes stream contents as Base64         |
+| `resource=`                | Specifies the target resource              |
+| `read=`                    | Specifies read filters in a filter chain   |
 
 Example structure:
 
-```
+```text
 php://filter/convert.base64-encode/resource=index.php
 ```
 
-**Important:** Wrapper availability and behavior depend on the PHP environment and how the application handles the supplied path.
+> [!warning]
+> Wrapper availability and behavior depend on the PHP environment and how the application handles the supplied path. Only test in authorized labs/engagements and verify target scope.
 
 ---
 
@@ -192,7 +211,9 @@ Common starting points include SecLists collections for:
 - LFI parameter and path testing.
 
 Choose wordlists based on the target technology and the assessment's scope.
-Undocumented parameters might be susceptible to file inclusion.
+
+> [!tip]
+> Undocumented parameters might be susceptible to file inclusion.
 
 ---
 
@@ -217,7 +238,7 @@ A second-order vulnerability occurs when user-controlled data is stored and late
 
 Example:
 
-```
+```php
 $username = getUsernameFromDB($_GET['id']);
 include($username);
 ```
@@ -246,6 +267,4 @@ Testing should trace the data flow from the original input to the eventual file 
 - **Avoid displaying detailed errors:** Prevent filesystem paths and sensitive configuration details from leaking into production responses.
 - **Validate at the point of use:** Account for data stored in databases, sessions, uploaded files, and logs.
 - **Keep software updated:** Avoid relying on historical PHP behaviors as indicators of modern exploitability.
-- **Use a WAF**: The universal way to harden applications is to utilize a Web Application Firewall (WAF), such as `ModSecurity`. When dealing with WAFs, the most important thing to avoid is false positives and blocking non-malicious requests.
-
----
+- **Use a WAF:** The universal way to harden applications is to utilize a Web Application Firewall (WAF), such as `ModSecurity`. When dealing with WAFs, the most important thing to avoid is false positives and blocking non-malicious requests.

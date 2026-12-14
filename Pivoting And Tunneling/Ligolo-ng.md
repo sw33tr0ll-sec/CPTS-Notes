@@ -1,3 +1,18 @@
+---
+module: Pivoting And Tunneling
+category: tool
+os: [linux]
+tags:
+  - cpts
+  - pivoting
+  - tunneling
+  - ligolo-ng
+  - tun
+  - routing
+---
+
+# Ligolo-ng
+
 Ligolo-ng is a tunnelling and pivoting tool that provides Layer 3 (IP) connectivity through compromised hosts, allowing an attacker to access remote networks reachable from those hosts.
 
 Instead of exposing a SOCKS proxy, Ligolo-ng creates virtual network links using [[TUN Interfaces]], allowing the attacker to route traffic directly into remote networks.
@@ -6,13 +21,13 @@ This makes remote subnets appear as locally connected networks, enabling most ne
 
 ---
 
-# Components
+## Components
 
-## Proxy
+### Proxy
 
 The **proxy** runs on the attacker's machine and accepts incoming connections from agents. It is responsible for managing sessions and transporting traffic between TUN interfaces and connected agents.
 
-## Agent
+### Agent
 
 The **agent** runs on a compromised host and establishes an outbound TLS connection to the proxy. Once a tunnel is established, the agent receives packets from the proxy, processes them through gVisor's user-space network stack, and performs network operations from the compromised host's network context.
 
@@ -20,7 +35,7 @@ In multi-hop pivoting scenarios, additional agents can be deployed on hosts reac
 
 ---
 
-# How It Works
+## How It Works
 
 1. The attacker starts the Ligolo-ng proxy.
 2. The compromised host runs the Ligolo-ng agent.
@@ -31,7 +46,7 @@ In multi-hop pivoting scenarios, additional agents can be deployed on hosts reac
 
 ---
 
-# Architecture
+## Architecture
 
 ```mermaid
 graph TD
@@ -58,7 +73,7 @@ graph TD
 
 ---
 
-# Multi-Hop Pivoting
+## Multi-Hop Pivoting
 
 Ligolo-ng supports chaining multiple compromised hosts together to reach networks that are not directly accessible from the initial pivot.
 
@@ -91,12 +106,11 @@ graph TD
     Agent3 --> NetC
 ```
 
-
 Each additional pivot extends the attacker's routing table, allowing traffic to traverse multiple internal networks transparently.
 
 ---
 
-# Advantages
+## Advantages
 
 - Layer 3 pivoting through a TUN interface.
 - No `proxychains` required.
@@ -106,7 +120,7 @@ Each additional pivot extends the attacker's routing table, allowing traffic to 
 
 ---
 
-# Key Points
+## Key Points
 
 - Ligolo-ng performs **network-layer (Layer 3) pivoting**, not application-layer proxying.
 - Traffic is routed through virtual network interfaces instead of a SOCKS proxy.

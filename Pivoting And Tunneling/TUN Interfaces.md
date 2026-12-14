@@ -1,10 +1,25 @@
+---
+module: Pivoting And Tunneling
+category: methodology
+os: [linux, windows]
+tags:
+  - cpts
+  - pivoting
+  - tunneling
+  - tun
+  - networking
+  - vpn
+---
+
+# TUN Interfaces
+
 A **TUN (Network TUNnel) interface** is a virtual **Layer 3 (IP)** network interface created by the operating system. Instead of sending packets to a physical network card, applications write IP packets to the TUN interface, where they can be captured, encrypted, and forwarded through a tunnel to a remote system.
 
-TUN interfaces are commonly used by VPNs and tunneling tools such as **Ligolo-ng**, **WireGuard**, and **OpenVPN**.
+TUN interfaces are commonly used by VPNs and tunneling tools such as **[[Ligolo-ng]]**, **WireGuard**, and **OpenVPN**.
 
 ---
 
-# How It Works
+## How It Works
 
 1. An application sends an IP packet.
 2. The operating system routes the packet to the TUN interface.
@@ -16,7 +31,7 @@ The return traffic follows the same process in reverse.
 
 ---
 
-# Traffic Flow
+## Traffic Flow
 
 ```text
 Application
@@ -43,7 +58,7 @@ Destination Host
 
 ---
 
-# TUN vs Physical Network Interface
+## TUN vs Physical Network Interface
 
 | Physical Interface                        | TUN Interface                                      |
 | ----------------------------------------- | -------------------------------------------------- |
@@ -54,7 +69,7 @@ Destination Host
 
 ---
 
-# TUN vs SOCKS Proxy
+## TUN vs SOCKS Proxy
 
 | TUN Interface                             | SOCKS Proxy                                          |
 | ----------------------------------------- | ---------------------------------------------------- |
@@ -67,7 +82,7 @@ Because a TUN interface integrates with the operating system's networking stack,
 
 ---
 
-# Common Use Cases
+## Common Use Cases
 
 - VPNs (WireGuard, OpenVPN)
 - Network pivoting during penetration tests
@@ -76,7 +91,7 @@ Because a TUN interface integrates with the operating system's networking stack,
 
 ---
 
-# Key Points
+## Key Points
 
 - A TUN interface is a **virtual Layer 3 network adapter**.
 - It carries **IP packets**, not Ethernet frames.

@@ -1,3 +1,20 @@
+---
+module: File Transfers
+category: cheatsheet
+os: [linux, windows]
+tags:
+  - cpts
+  - file-transfer
+  - netcat
+  - ncat
+  - bash
+  - powershell-remoting
+  - winrm
+  - rdp
+---
+
+# Miscellaneous File Transfers — Cheatsheet
+
 This section covers three alternative file-transfer approaches: raw TCP transfer with Netcat/Ncat or Bash `/dev/tcp`, PowerShell Remoting/WinRM session copying, and RDP drive redirection. Use them only in authorized labs, systems you administer, or explicitly approved security assessments.
 
 ## Core concepts
@@ -15,13 +32,13 @@ A transfer has two sides:
 
 Data flow is usually:
 
-```
+```text
 sender file → sender stdin → TCP connection → receiver stdout → receiver file
 ```
 
 In shell syntax:
 
-```
+```bash
 command < source-file     # Feed file to command through stdin
 command > destination-file # Save command stdout to a file
 ```
@@ -164,7 +181,7 @@ cat
 
 Conceptual data path:
 
-```
+```text
 Remote TCP sender → Bash socket → cat stdin → cat stdout → local file
 ```
 
@@ -344,13 +361,13 @@ xfreerdp /v:RDP_HOST \
 
 Inside the Windows RDP session, browse to:
 
-```
+```text
 \\tsclient\
 ```
 
 The redirected folder is normally available under the drive/resource name specified by the client, for example:
 
-```
+```text
 \\tsclient\linux
 ```
 
@@ -377,7 +394,7 @@ Then use File Explorer, PowerShell, or command-line copy operations to transfer 
 
 After an authorized transfer:
 
-```
+```text
 [ ] Confirm file exists at the intended destination
 [ ] Compare source and destination file size
 [ ] Compare SHA-256 hashes
@@ -401,7 +418,7 @@ Get-FileHash 'C:\path\to\file' -Algorithm SHA256
 
 ## Fast recall
 
-```
+```text
 Netcat/Ncat:
   Listener receives:  nc/ncat -l ... > file
   Sender supplies:    nc/ncat HOST PORT < file
