@@ -1,0 +1,11 @@
+extends: default
+
+configuration:
+  pageTitle: CPTS Notes
+  baseUrl: sw33tr0ll-sec.github.io/CPTS-Notes
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+    - copilot
+    - .github
