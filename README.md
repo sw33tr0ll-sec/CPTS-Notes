@@ -2,7 +2,11 @@
 
 Obsidian-based knowledge base for Hack The Box CPTS study notes, managed in Git.
 
-This vault contains command references, tool notes, methodologies, and cheatsheets organized by CPTS module. Content is intended for authorized HTB lab study and practice.
+This vault contains command references, tool notes, methodologies, and cheatsheets organized by CPTS module.
+
+## Scope & Authorization
+
+The commands, payloads, and techniques in these notes are for **educational, defensive, and authorized security testing purposes only**. Use them only on systems you own or have **explicit written permission** to test (such as Hack The Box labs, CTF environments, or approved engagements). Do not use this material against systems without authorization.
 
 ## Structure
 

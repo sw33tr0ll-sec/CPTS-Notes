@@ -6,6 +6,10 @@ title: CPTS Notes
 
 Obsidian-based knowledge base for Hack The Box CPTS study notes.
 
+## Scope & Authorization
+
+The commands, payloads, and techniques in these notes are for **educational, defensive, and authorized security testing purposes only**. Use them only on systems you own or have **explicit written permission** to test (such as Hack The Box labs, CTF environments, or approved engagements). Do not use this material against systems without authorization.
+
 ## Modules
 
 - [[CPTS Cheatsheet - File Inclusion (LFI & RFI)]]
