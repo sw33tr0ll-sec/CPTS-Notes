@@ -112,7 +112,7 @@ List contents with usernames and group names:
 ls -l mnt/nfs/
 ```
 
-List contents with UIDs and GUIDs:
+List contents with UIDs and GIDs:
 
 ```bash
 ls -n mnt/nfs/
@@ -301,7 +301,7 @@ By default, ports `110` and `995` are used for POP3, and ports `143` and `993` a
 | ```STATUS INBOX (MESSAGES UNSEEN RECENT)``` | Queries a specific folder for metrics like total message count, unread messages, and recent arrivals |
 | ```SEARCH ALL``` | Search for message criteria (e.g., ALL or UNSEEN) to get a list of message sequence numbers or UIDs. |
 | `FETCH <ID> all` | Retrieves data associated with a message in the mailbox. |
-| ```FETCH <ID> (BODY[])``` | Get content of email message using it's ID. |
+| ```FETCH <ID> (BODY[])``` | Get content of email message using its ID. |
 | `CLOSE` | Removes all messages with the Deleted flag set. |
 | `LOGOUT` | Closes the connection with the IMAP server. |
 
@@ -432,6 +432,21 @@ hashcat -m 7300 ipmi_hashes.txt -a 3 ?1?1?1?1?1?1?1?1 -1 ?d?u
 | **MySQL** | 3306 | TCP | Open-source relational database management system |
 | **RDP** | 3389 | TCP / UDP | Remote Desktop Protocol for managing Windows environments graphically |
 | **IPMI (BMC)** | 623 | UDP | Intelligent Platform Management Interface for out-of-band hardware management |
+
+## Cleanup
+
+Unmount any NFS share mounted earlier (see the NFS section above), then remove temporary recon files when finished:
+
+```bash
+sudo umount ./<DIR>
+rm -f ip-addresses.txt subdomains.txt
+```
+
+## Related Notes
+
+- [[Information Gathering - Web Edition Cheatsheet]]
+- [[Nmap Cheetsheet]]
+- [[Nmap Scripting Engine (NSE)]]
 
 ## References
 

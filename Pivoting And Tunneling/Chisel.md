@@ -125,4 +125,9 @@ Stop the Chisel client and server with `Ctrl+C` when finished.
 - `--reverse` allows the **target** to initiate the tunnel.
 - `R:socks` creates a SOCKS5 listener on the **attacker (server)**.
 - Offensive tools communicate only with the local SOCKS proxy; Chisel transparently forwards the traffic through the HTTP/HTTPS tunnel.
-- You may also port forward using chisel.
+- You may also port forward using Chisel.
+
+## See Also
+
+- [[Ligolo-ng]] — Layer 3 pivoting over a [[TUN Interfaces|TUN interface]] (no SOCKS/proxychains required).
+- [[Ligolo-ng + Metasploit Internal Pivot Guide]] — Example workflow combining Ligolo-ng pivoting and Metasploit.

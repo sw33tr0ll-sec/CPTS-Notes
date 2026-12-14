@@ -272,6 +272,20 @@ Options:
 | `--ps` |  | Perform a fast port scan on the target. |
 | `--full` |  | Perform a full reconnaissance scan on the target. |
 
+## Cleanup
+
+Remove downloaded recon tooling/resources when no longer needed:
+
+```bash
+rm -f ReconSpider.zip
+rm -rf ReconSpider FinalRecon
+```
+
+## Related Notes
+
+- [[Footprinting Cheetsheet]]
+- [[Nmap Cheetsheet]]
+
 ## References
 
 - [WhoisFreaks WHOIS history](https://whoisfreaks.com/tools/whois/history/lookup)

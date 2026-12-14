@@ -15,6 +15,8 @@ tags:
 
 Techniques for capturing credentials from network traffic and hunting for password-bearing files in accessible network shares.
 
+**Related:** [[Network Services — Password Attacks Cheatsheet]] · [[Windows — Password Attacks Cheatsheet]] · [[Linux — Password Attacks Cheatsheet]] · [[Password Cracking Cheetsheet]]
+
 ## Common Protocols and Encrypted Counterparts
 
 The table below lists several common protocols alongside their encrypted counterparts. While it is now more common to encounter the secure versions, there was a time when plaintext protocols were widely used.
@@ -80,7 +82,7 @@ Run `Pcredz` against a packet capture file:
 
 #### Snaffler
 
-[Snaffler](https://github.com/SnaffCon/Snaffler) is a C# program that, when run on a `domain-joined` machine, automatically identifies accessible network shares and searches for interesting files. The `README` file in the Github repository describes the numerous configuration options in great detail, however a basic search can be carried out like so:
+[Snaffler](https://github.com/SnaffCon/Snaffler) is a C# program that, when run on a `domain-joined` machine, automatically identifies accessible network shares and searches for interesting files. The `README` file in the GitHub repository describes the numerous configuration options in great detail, however a basic search can be carried out like so:
 
 ```cmd
 Snaffler.exe -s
@@ -101,7 +103,7 @@ Run a basic scan using `PowerHuntShares`:
 Invoke-HuntSMBShares -Threads 100 -OutputDirectory c:\Users\Public
 ```
 
-Below is a list of commands that can be used to load PowerHuntShares into your current PowerShell session. Please note that one of these will have to be run each time you run PowerShell is run. It is not persistent.
+Below is a list of commands that can be used to load PowerHuntShares into your current PowerShell session. Please note that one of these will have to be run each time PowerShell is started. It is not persistent.
 
 **Option 1: Import local module**
 

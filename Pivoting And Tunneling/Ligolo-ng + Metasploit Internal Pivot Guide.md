@@ -14,7 +14,7 @@ tags:
 
 # Ligolo-ng + Metasploit Internal Pivot Guide
 
-Step-by-step workflow for routing traffic into an internal subnet with Ligolo-ng and catching a reverse shell in Metasploit through a Ligolo listener relay.
+Step-by-step workflow for routing traffic into an internal subnet with [[Ligolo-ng]] and catching a reverse shell in Metasploit through a Ligolo listener relay. See also [[TUN Interfaces]] for how the virtual interface carries routed traffic.
 
 > [!TIP] Prerequisites
 > - **Attack Box:** Your main machine running Metasploit and the Ligolo-ng Proxy.
@@ -68,7 +68,7 @@ tunnel_start
 
 ### 1.4 Add Route on Attack Box
 
-Add a route on your Attack Box to send all traffic for the internal subnet through the Ligolo interface (`ligolo`).
+Add a route on your Attack Box to send all traffic for the internal subnet through the Ligolo [[TUN Interfaces|TUN interface]] (`ligolo`).
 
 ```bash
 sudo ip route add <INTERNAL_SUBNET_CIDR> dev ligolo
