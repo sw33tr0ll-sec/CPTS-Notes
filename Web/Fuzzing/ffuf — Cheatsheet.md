@@ -73,3 +73,18 @@ ffuf -w /opt/useful/seclists/Discovery/Web-Content/burp-parameter-names.txt:FUZZ
 ```bash
 ffuf -w ids.txt:FUZZ -u http://admin.academy.htb:PORT/admin/admin.php -X POST -d 'id=FUZZ' -H 'Content-Type: application/x-www-form-urlencoded' -fs xxx
 ```
+
+## Verification
+
+- Manually confirm interesting hits in a browser or with `curl` to rule out false positives.
+- Compare status code, response size, words, and lines; adjust filters (`-fs`, `-fc`, `-fw`, `-fl`) as needed.
+- For parameter/value fuzzing, validate the behavior change (different content, auth bypass, error, or included file) before reporting.
+
+## Cleanup
+
+- Stop long-running ffuf scans with `Ctrl+C` when finished.
+- Remove saved output files from your attack host if they contain sensitive lab data.
+
+## See Also
+
+- [[CPTS Cheatsheet - File Inclusion (LFI & RFI)]] — Use fuzzing to discover LFI parameters, paths, and files.

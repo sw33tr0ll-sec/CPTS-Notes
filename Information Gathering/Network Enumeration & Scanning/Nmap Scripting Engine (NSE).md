@@ -53,7 +53,16 @@ Run specific scripts:
 sudo nmap <TARGET_IP> --script <SCRIPT_NAME>
 ```
 
+## Verification
+
+Add `-v` for detailed script output, or `--script-trace` to inspect the exact packets a script exchanges with the target:
+
+```bash
+sudo nmap <TARGET_IP> --script <SCRIPT_NAME> -v --script-trace
+```
+
 ## Related Notes
 
-- [[Nmap Cheetsheet]]
+- [[Nmap Cheatsheet]]
 - [[Firewall & IDS, IPS Evasion]]
+- [[Modern Stealth]]

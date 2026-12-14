@@ -120,6 +120,25 @@ Each additional pivot extends the attacker's routing table, allowing traffic to 
 
 ---
 
+## Verification
+
+- Confirm the agent session is visible in the proxy console (`session`).
+- Confirm the tunnel is active after `tunnel_start`.
+- Confirm routes point to the Ligolo interface on the attacker machine (`ip route`).
+- Test reachability to an internal target (for example, `nc -zv <TARGET_IP> <PORT>`).
+
+## Cleanup
+
+- Stop listeners and the tunnel in the proxy console when finished (`listener_list`, `listener_stop <ID>`, `tunnel_stop`).
+- Remove temporary routes from the attacker machine (for example, `sudo ip route del <INTERNAL_SUBNET_CIDR> dev ligolo`).
+- Stop the agent on the pivot host.
+
+## See Also
+
+- [[Ligolo-ng + Metasploit Internal Pivot Guide]] — Full workflow for routing and Metasploit reverse-shell relay.
+- [[Chisel]] — HTTP/HTTPS SOCKS5 tunneling alternative when Layer 3 routing is not needed.
+- [[TUN Interfaces]] — Background on the virtual interface Ligolo-ng uses.
+
 ## Key Points
 
 - Ligolo-ng performs **network-layer (Layer 3) pivoting**, not application-layer proxying.

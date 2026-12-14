@@ -17,6 +17,8 @@ tags:
 
 Reference for brute-forcing, password spraying, and authenticating to common remote services (WinRM, SSH, RDP, SMB).
 
+**Related:** [[Password Attacks - Assessment Cheatsheet|Password Attacks - Assessment Cheatsheet]] · [[Pass-the-Hash (PtH) & Pass-the-Ticket (PtT) — Cheat Sheet]] · [[Extracting Passwords From The Network]] · [[Password Cracking Cheatsheet|Password Cracking Cheatsheet]]
+
 ## Quick Reference: Protocols & Ports
 
 | **Service** | **Default Port(s)** | **Primary Purpose** | **Brute-Force Tools** | **Interactive / Access Clients** |
@@ -27,6 +29,8 @@ Reference for brute-forcing, password spraying, and authenticating to common rem
 | **SMB** | TCP `445` (CIFS / Samba) | Network file/directory sharing & printing | `hydra` (`smb://`), Metasploit `smb_login`, `netexec smb` | `smbclient`, `netexec smb --shares` |
 
 ## WinRM & Evil-WinRM
+
+For NTLM-hash-based WinRM access and lateral movement options, see [[Pass-the-Hash (PtH) & Pass-the-Ticket (PtT) — Cheat Sheet]].
 
 ### Installation of NetExec
 
@@ -124,6 +128,18 @@ smbclient -U <username> \\\\<target-IP>\\<SHARENAME>
 
 ```bash
 netexec smb <target-IP> -u <usernames.list> -p 'ChangeMe123!'
+```
+
+For SMB share content hunting after gaining access, see [[Extracting Passwords From The Network]].
+
+## Verification & Cleanup
+
+- **Verify credentials:** Confirm successful authentication with a low-impact command (`whoami`, `hostname`, `netexec smb ... --shares`, or `id`) before deeper actions.
+- **Verify access level:** Check group membership/privileges after login (e.g., `whoami /groups` on Windows, `id`/`sudo -l` on Linux where appropriate).
+- **Cleanup:** Remove temporary user/password lists, Hydra restore files, and captured shells/logs from your working directory:
+
+```bash
+rm -f user.list password.list user_pass.list hydra.restore
 ```
 
 ## References

@@ -98,3 +98,9 @@ Because a TUN interface integrates with the operating system's networking stack,
 - Traffic is directed to the interface through the operating system's routing table.
 - Tunnel software reads packets from the interface, transports them to a remote endpoint, and injects the responses back into the operating system.
 - Tools interact with a TUN interface as if it were a normal network adapter.
+
+## See Also
+
+- [[Ligolo-ng]] — Pivoting tool that uses a TUN interface for Layer 3 routing.
+- [[Ligolo-ng + Metasploit Internal Pivot Guide]] — Practical workflow using a Ligolo TUN interface.
+- [[Chisel]] — SOCKS-based tunneling alternative (application-layer proxying).

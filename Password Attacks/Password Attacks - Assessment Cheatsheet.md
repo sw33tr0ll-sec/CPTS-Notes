@@ -15,6 +15,8 @@ tags:
 
 Quick reference for common password-attack workflows: connecting to targets, mutating wordlists, remote attacks, local credential hunting, cracking, and pivoting.
 
+**Related:** [[Network Services — Password Attacks Cheatsheet]] · [[Password Cracking Cheatsheet|Password Cracking Cheatsheet]] · [[Windows — Password Attacks Cheatsheet]] · [[Linux — Password Attacks Cheatsheet]] · [[Extracting Passwords From The Network]] · [[Pass-the-Hash (PtH) & Pass-the-Ticket (PtT) — Cheat Sheet]]
+
 ## Connecting to Target
 
 | **Command** | **Description** |
@@ -29,10 +31,10 @@ Quick reference for common password-attack workflows: connecting to targets, mut
 
 | **Command** | **Description** |
 | --- | --- |
-| `cewl [https://www.inlanefreight.com](https://www.inlanefreight.com) -d 4 -m 6 --lowercase -w inlane.wordlist` | Crawl a website to build a lowercase wordlist of words at least 6 characters long up to depth 4. |
+| `cewl https://www.inlanefreight.com -d 4 -m 6 --lowercase -w inlane.wordlist` | Crawl a website to build a lowercase wordlist of words at least 6 characters long up to depth 4. |
 | `hashcat --force password.list -r custom.rule --stdout > mut_password.list` | Apply a Hashcat rule file to generate a mutated wordlist. |
 | `./username-anarchy -i /path/to/listoffirstandlastnames.txt` | Generate candidate usernames from a list of first and last names. |
-| `curl -s [https://fileinfo.com/filetypes/compressed](https://fileinfo.com/filetypes/compressed) \| html2text \| awk '{print tolower($1)}' \| grep "\." \| tee -a compressed_ext.txt` | Fetch and parse compressed file extensions into a list for searching credential-bearing files. |
+| `curl -s https://fileinfo.com/filetypes/compressed \| html2text \| awk '{print tolower($1)}' \| grep "\." \| tee -a compressed_ext.txt` | Fetch and parse compressed file extensions into a list for searching credential-bearing files. |
 
 ## Remote Password Attacks
 
@@ -124,3 +126,19 @@ Quick reference for common password-attack workflows: connecting to targets, mut
 | `sudo vim /etc/proxychains.conf` | Edit `/etc/proxychains.conf` to ensure `socks4 127.0.0.1 9050` is enabled under `[ProxyList]`. |
 | `sudo proxychains -q nmap -sT -Pn 172.16.119.13 --open` | Run an Nmap TCP connect scan (`-sT`) through ProxyChains to reach an internal host. |
 | `proxychains xfreerdp /v:<ip> /u:htb-student /p:HTB_@cademy_stdnt!` | Launch an RDP client through ProxyChains to reach an internal Windows host. |
+
+## Verification & Cleanup
+
+- **Verify access:** Confirm credentials/sessions with a low-impact command (`whoami`, `id`, `hostname`, or share listing) before moving laterally.
+- **Verify cracked material:** Use `--show` (Hashcat/John) and re-test only against in-scope targets.
+- **Cleanup:** Remove temporary dumps, hash files, wordlists, and mounted shares from the attack host/target when done:
+
+```bash
+rm -f *.hash *.hashes *.cracked *.dmp inlane.wordlist mut_password.list
+```
+
+```powershell
+Remove-Item .\sam.save,.\system.save,.\security.save,.\lsass.dmp,.\NTDS\NTDS.dit -ErrorAction SilentlyContinue
+```
+
+- For pivoting tunnels/proxies, stop SOCKS sessions and restore `/etc/proxychains.conf` after use. See [[TUN Interfaces]], [[Chisel]], and [[Ligolo-ng]].

@@ -18,6 +18,8 @@ tags:
 
 Reference for dumping and cracking Windows credentials (SAM/LSA/LSASS/NTDS), extracting DPAPI and Credential Manager secrets, and hunting credentials on Windows hosts and Active Directory.
 
+**Related:** [[Password Cracking Cheatsheet|Password Cracking Cheatsheet]] · [[Pass-the-Hash (PtH) & Pass-the-Ticket (PtT) — Cheat Sheet]] · [[Network Services — Password Attacks Cheatsheet]] · [[Extracting Passwords From The Network]] · [[Linux — Password Attacks Cheatsheet]] · [[Password Attacks - Assessment Cheatsheet|Password Attacks - Assessment Cheatsheet]]
+
 ## Registry Hives
 
 | Registry Hive | Description |
@@ -58,6 +60,8 @@ python3 /usr/share/doc/python3-impacket/examples/secretsdump.py -sam sam.save -s
 
 ## Cracking Hashes with Hashcat
 
+See [[Password Cracking Cheatsheet|Password Cracking Cheatsheet]] for hash identification and additional Hashcat/John modes.
+
 ### Running Hashcat Against NT Hashes
 
 ```bash
@@ -89,6 +93,8 @@ DPAPI encrypted credentials can be decrypted manually with tools like Impacket's
 ```
 
 ## Remote Dumping & LSA Secrets Considerations
+
+For authenticated remote service access and password spraying options, see [[Network Services — Password Attacks Cheatsheet]]. For PtH/PtT reuse of recovered material, see [[Pass-the-Hash (PtH) & Pass-the-Ticket (PtT) — Cheat Sheet]].
 
 ### Dumping LSA Secrets Remotely
 
@@ -307,6 +313,8 @@ netexec smb <IP_ADDRESS> -u <USERNAME> -p <PASSWORD> -M ntdsutil
 
 ## Credential Hunting in Windows
 
+For network-share credential hunting (Snaffler/PowerHuntShares/MANSPIDER/NetExec spidering), see [[Extracting Passwords From The Network]].
+
 ### Search Tools
 
 #### LaZagne
@@ -348,6 +356,34 @@ Here are some other places we should keep in mind when credential hunting:
 - KeePass databases (if we are able to guess or crack the master password)
 - Found on user systems and shares
 - Files with names like `pass.txt`, `passwords.docx`, `passwords.xlsx` found on user systems, shares, and [Sharepoint](https://www.microsoft.com/en-us/microsoft-365/sharepoint/collaboration)
+
+## Verification & Cleanup
+
+- **Verify hive/dump collection:** Confirm exported files exist and are non-zero before exfiltration (`dir C:\sam.save C:\system.save C:\security.save`, `ls -lh *.save lsass.dmp NTDS.dit`).
+- **Verify extracted hashes/credentials:** Validate parsing output before cracking or reuse (e.g., `impacket-secretsdump ... LOCAL` completes, `pypykatz` parses the dump, `hashcat --show` confirms cracked values).
+- **Verify access context:** Confirm privilege level before/after actions:
+
+```powershell
+whoami /all
+net localgroup administrators
+```
+
+- **Cleanup target artifacts:** Remove hive copies, dumps, and temporary NTDS copies after transfer:
+
+```powershell
+del C:\sam.save C:\system.save C:\security.save C:\lsass.dmp C:\NTDS\NTDS.dit
+vssadmin list shadows
+vssadmin delete shadows /Shadow=<SHADOW_ID> /Quiet
+```
+
+- **Cleanup attack host artifacts:** Remove copied hives/dumps/hashes and stop temporary SMB shares:
+
+```bash
+rm -f sam.save system.save security.save lsass.dmp NTDS.dit *.hash *.cracked
+```
+
+> [!warning]
+> Only delete shadow copies, dumps, and files you created during the authorized assessment, and confirm the shadow ID before deletion.
 
 ## References
 

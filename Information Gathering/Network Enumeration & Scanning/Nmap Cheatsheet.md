@@ -121,6 +121,14 @@ sudo nmap -p 1433 --script "ms-sql-info,ms-sql-empty-password,ms-sql-ntlm-info" 
 - **Scan hanging or showing zero open ports?** Add `--packet-trace` to verify if packets are actually leaving your system and hitting the target.
 - **Uncertain why a port shows filtered?** Use `--reason` to check if you received a `no-response` (dropped by firewall) or an ICMP error packet.
 
+## Cleanup
+
+Remove saved scan output files when they are no longer needed:
+
+```bash
+rm -f nmap_all_ports.* nmap_detailed.* nmap_udp_top20.* nmap_udp_key.*
+```
+
 ## Related Notes
 
 - [[Nmap Scripting Engine (NSE)]]

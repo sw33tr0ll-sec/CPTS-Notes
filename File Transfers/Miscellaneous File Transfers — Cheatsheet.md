@@ -17,6 +17,8 @@ tags:
 
 This section covers three alternative file-transfer approaches: raw TCP transfer with Netcat/Ncat or Bash `/dev/tcp`, PowerShell Remoting/WinRM session copying, and RDP drive redirection. Use them only in authorized labs, systems you administer, or explicitly approved security assessments.
 
+See also [[Basic File Transfer Detection Evasion]] for User-Agent changes and LOLBIN/GTFOBins-based transfer techniques.
+
 ## Core concepts
 
 ### Direction matters
@@ -414,6 +416,26 @@ PowerShell hash verification:
 
 ```powershell
 Get-FileHash 'C:\path\to\file' -Algorithm SHA256
+```
+
+## Cleanup
+
+- Stop temporary Netcat/Ncat listeners after the transfer completes.
+- Remove temporary files from staging directories on both systems when they are no longer needed.
+- Close PowerShell remoting sessions to avoid leaving stale authenticated sessions open.
+- Disconnect RDP sessions and remove any temporary redirected-folder copies created for transfer.
+
+```bash
+# Stop a foreground listener with Ctrl+C, or terminate a background process if needed
+pkill -f "nc -l -p 8000"
+```
+
+```powershell
+# Remove a temporary received file (example path)
+Remove-Item 'C:\Users\Administrator\Desktop\samplefile.txt' -Force -ErrorAction SilentlyContinue
+
+# Close all open PowerShell remoting sessions
+Get-PSSession | Remove-PSSession
 ```
 
 ## Fast recall

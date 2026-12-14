@@ -191,7 +191,7 @@ php://filter/convert.base64-encode/resource=index.php
 
 Tools commonly used during authorized assessments:
 
-- `ffuf`
+- `ffuf` (see [[ffuf — Cheatsheet]])
 - `gobuster`
 
 Useful enumeration goals:
@@ -268,3 +268,12 @@ Testing should trace the data flow from the original input to the eventual file 
 - **Validate at the point of use:** Account for data stored in databases, sessions, uploaded files, and logs.
 - **Keep software updated:** Avoid relying on historical PHP behaviors as indicators of modern exploitability.
 - **Use a WAF:** The universal way to harden applications is to utilize a Web Application Firewall (WAF), such as `ModSecurity`. When dealing with WAFs, the most important thing to avoid is false positives and blocking non-malicious requests.
+
+---
+
+## 8. Verification & Cleanup
+
+- **Verification:** Confirm whether responses contain expected file contents, source code, or error differences that indicate inclusion behavior. Compare baseline and test responses (status code, length, and body).
+- **Verification:** When testing wrappers/filters, confirm decoded output locally (for example, with `base64 -d`) before concluding source disclosure.
+- **Cleanup:** Remove any temporary files created during testing (decoded source copies, downloaded logs, wordlist outputs) from your attack host.
+- **Cleanup:** If you uploaded artifacts or poisoned logs during an authorized lab, revert or remove them per engagement/lab rules and stop any listeners/tunnels used for escalation.

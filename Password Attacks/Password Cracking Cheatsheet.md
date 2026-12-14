@@ -15,6 +15,8 @@ tags:
 
 Reference for hashing, hash identification, John the Ripper, Hashcat, wordlist generation, and cracking protected files/volumes.
 
+**Related:** [[Password Attacks - Assessment Cheatsheet|Password Attacks - Assessment Cheatsheet]] · [[Linux — Password Attacks Cheatsheet]] · [[Windows — Password Attacks Cheatsheet]] · [[Extracting Passwords From The Network]]
+
 ## Terminal Hashing (MD5, SHA-256, SHA-1)
 
 Use `-n` with `echo` so no trailing newline (`\n`) is included in the hash calculation.
@@ -192,6 +194,22 @@ sudo umount /media/bitlockermount
 sudo umount /media/bitlocker
 sudo losetup -d <CREATED_LOOPBACK_DEVICE>
 sudo losetup -a
+```
+
+## Verification & Cleanup
+
+- **Verify hash format before cracking:** Confirm the hash type/length and mode (`hashid`, `hashcat --identify` where available, or vendor docs) to avoid false negatives.
+- **Verify cracked results:** Show recovered values and re-test only in-scope targets:
+
+```bash
+john <hash_file> --show
+hashcat -m <HASH_TYPE> <HASH_OR_FILE> --show
+```
+
+- **Cleanup:** Remove extracted hashes, cracked outputs, and temporary mount points/files after use:
+
+```bash
+rm -f *.hash *.hashes *.cracked /tmp/unshadowed.*
 ```
 
 ## References

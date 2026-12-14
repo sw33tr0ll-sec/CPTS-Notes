@@ -283,8 +283,8 @@ rm -rf ReconSpider FinalRecon
 
 ## Related Notes
 
-- [[Footprinting Cheetsheet]]
-- [[Nmap Cheetsheet]]
+- [[Footprinting Cheatsheet]]
+- [[Nmap Cheatsheet]]
 
 ## References
 

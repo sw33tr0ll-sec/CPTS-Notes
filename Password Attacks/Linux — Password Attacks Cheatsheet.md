@@ -16,9 +16,11 @@ tags:
 
 Reference for extracting and cracking Linux credentials, hunting for secrets in files/configs/logs, and recovering credentials from memory and browsers.
 
+**Related:** [[Password Cracking Cheatsheet|Password Cracking Cheatsheet]] · [[Network Services — Password Attacks Cheatsheet]] · [[Extracting Passwords From The Network]] · [[Windows — Password Attacks Cheatsheet]] · [[Password Attacks - Assessment Cheatsheet|Password Attacks - Assessment Cheatsheet]]
+
 ## Cracking Linux Credentials
 
-With root access on a Linux host, you can extract local password hashes from `/etc/passwd` and `/etc/shadow` and crack them offline using John the Ripper (JtR) or hashcat.
+With root access on a Linux host, you can extract local password hashes from `/etc/passwd` and `/etc/shadow` and crack them offline using John the Ripper (JtR) or hashcat. See [[Password Cracking Cheatsheet|Password Cracking Cheatsheet]] for hash identification, John/Hashcat mode selection, and rule/mask usage.
 Use [unshadow](https://github.com/pmittaldev/john-the-ripper/blob/master/src/unshadow.c) (included with JtR) to merge `/etc/passwd` and `/etc/shadow` into a combined hash file:
 
 ```bash
@@ -158,7 +160,7 @@ sudo python laZagne.py all
 
 ### Browser Credentials
 
-Browsers store saved credentials locally in encrypted form. On Firefox, profile data lives under `~/.mozilla/firefox/` and saved logins are stored in `logins.json` (paired with `key4.db` / `cert9.db`):
+Browsers store saved credentials locally in encrypted form. On Firefox, profile data lives under `~/.mozilla/firefox/` and saved logins are stored in `logins.json` (paired with `key4.db` / `cert9.db`). For Windows browser/DPAPI credential extraction, see [[Windows — Password Attacks Cheatsheet]].
 
 ```bash
 ls -la ~/.mozilla/firefox/ | grep default
@@ -169,6 +171,18 @@ cat ~/.mozilla/firefox/*.default-release/logins.json 2>/dev/null | jq .
 
 ```bash
 python3 firefox_decrypt.py
+```
+
+## Verification & Cleanup
+
+- **Verify hash extraction:** Confirm the unshadowed file contains expected users and hash formats before cracking (`grep -E '^[^:]+:\$' /tmp/unshadowed.hashes | head`).
+- **Verify cracked credentials:** Re-check recovered passwords against the target service or local account where authorized (`su - <USER>`, SSH, or service login).
+- **Cleanup:** Remove copied credential files, dumps, and cracking outputs from `/tmp` and any working directory:
+
+```bash
+rm -f /tmp/passwd.bak /tmp/shadow.bak /tmp/unshadowed.hashes /tmp/unshadowed.cracked
+rm -f mimipenguin*.log lazagne*.log firefox_decrypt*.txt
+history -c 2>/dev/null
 ```
 
 ## References

@@ -445,7 +445,7 @@ rm -f ip-addresses.txt subdomains.txt
 ## Related Notes
 
 - [[Information Gathering - Web Edition Cheatsheet]]
-- [[Nmap Cheetsheet]]
+- [[Nmap Cheatsheet]]
 - [[Nmap Scripting Engine (NSE)]]
 
 ## References

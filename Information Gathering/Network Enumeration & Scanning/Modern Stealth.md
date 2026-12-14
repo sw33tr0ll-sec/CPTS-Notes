@@ -58,7 +58,7 @@ Modern defenders focus on packet contents and application behavior.
 - **Protocol Abuse & Tunneling:** Instead of using non-standard ports or raw TCP flags, traffic is hidden inside legitimate, heavily used protocols.
   - _DNS Tunneling:_ Encoding commands and data into domain name lookups (`data.attacker.com`).
   - _HTTP/S C2 Beaconing:_ Formatting command-and-control (C2) communications to look like standard REST API calls, complete with realistic JSON payloads and browser headers.
-- **Domain Fronting & Cloud Hiding:** Routing traffic through major Cloud Delivery Networks (CDNs) or legitimate service platforms (like AWS, Azure, or Cloudflare). To network monitoring tools, the traffic appears to be going to a trusted enterprise cloud service.
+- **Domain Fronting & Cloud Hiding:** Routing traffic through major Content Delivery Networks (CDNs) or legitimate service platforms (like AWS, Azure, or Cloudflare). To network monitoring tools, the traffic appears to be going to a trusted enterprise cloud service.
 
 ### Dimension C: Topological Stealth (Manipulating Path)
 
@@ -115,4 +115,5 @@ Modern stealth focuses on **evading network-wide behavioral analytics**. It requ
 ## Related Notes
 
 - [[Firewall & IDS, IPS Evasion]]
-- [[Nmap Cheetsheet]]
+- [[Nmap Cheatsheet]]
+- [[Footprinting Cheatsheet]]

@@ -15,7 +15,7 @@ tags:
 
 Techniques for capturing credentials from network traffic and hunting for password-bearing files in accessible network shares.
 
-**Related:** [[Network Services — Password Attacks Cheatsheet]] · [[Windows — Password Attacks Cheatsheet]] · [[Linux — Password Attacks Cheatsheet]] · [[Password Cracking Cheetsheet]]
+**Related:** [[Network Services — Password Attacks Cheatsheet]] · [[Windows — Password Attacks Cheatsheet]] · [[Linux — Password Attacks Cheatsheet]] · [[Password Cracking Cheatsheet|Password Cracking Cheatsheet]]
 
 ## Common Protocols and Encrypted Counterparts
 
@@ -142,6 +142,21 @@ In addition to its many other uses, `NetExec` can also be used to search through
 
 ```bash
 nxc smb 10.129.234.121 -u mendres -p 'Inlanefreight2025!' --spider IT --content --pattern "passw"
+```
+
+## Verification & Cleanup
+
+- **Verify captures:** Confirm the capture contains expected traffic before leaving the host (`tcpdump -r <capture.pcap> -c 20`, or review in Wireshark).
+- **Verify extracted creds:** Test recovered credentials against the intended service (e.g., `nxc smb <TARGET_IP> -u <USER> -p <PASS>` or service-specific login) and note which protocol/source yielded them.
+- **Cleanup:** Remove packet captures, Pcredz logs, and share-hunting reports from the attack host when finished:
+
+```bash
+rm -f demo.pcapng pcredz.log
+rm -rf ./manspider
+```
+
+```powershell
+Remove-Item .\Snaffler*.log, .\PowerHuntShares_*.html, .\PowerHuntShares_*.csv -ErrorAction SilentlyContinue
 ```
 
 ## References

@@ -31,7 +31,7 @@ Such errors include:
 - Port Unreachable
 - Proto Unreachable
 
-Nmap's TCP ACK scan (`-sA`) method is much harder to filter for firewalls and IDS/IPS systems than regular SYN (`-sS`) or Connect scans (`sT`) because they only send a TCP packet with only the `ACK` flag. When a port is closed or open, the host must respond with an `RST` flag. Unlike outgoing connections, all connection attempts (with the `SYN` flag) from external networks are usually blocked by firewalls. However, the packets with the `ACK` flag are often passed by the firewall because the firewall cannot determine whether the connection was first established from the external network or the internal network. If a packet gets through and the host responds with an **RST**, Nmap knows the port is **unfiltered** (though it can't tell if it's open or closed, it knows a firewall isn't blocking it). If no response comes back (timeout), the packet was likely **dropped** by a firewall, marking the port as **filtered**.
+Nmap's TCP ACK scan (`-sA`) method is much harder to filter for firewalls and IDS/IPS systems than regular SYN (`-sS`) or Connect scans (`-sT`) because they only send a TCP packet with only the `ACK` flag. When a port is closed or open, the host must respond with an `RST` flag. Unlike outgoing connections, all connection attempts (with the `SYN` flag) from external networks are usually blocked by firewalls. However, the packets with the `ACK` flag are often passed by the firewall because the firewall cannot determine whether the connection was first established from the external network or the internal network. If a packet gets through and the host responds with an **RST**, Nmap knows the port is **unfiltered** (though it can't tell if it's open or closed, it knows a firewall isn't blocking it). If no response comes back (timeout), the packet was likely **dropped** by a firewall, marking the port as **filtered**.
 
 ## Detect IDS/IPS
 
@@ -105,8 +105,14 @@ sudo nmap <target_ip> -p <port> -sS -Pn -n --disable-arp-ping --packet-trace --s
 sudo nmap -n -Pn -sU -sS -sV -F --disable-arp-ping --source-port 53 <target_ip>
 ```
 
+## Verification
+
+- Compare the `--reason` output of the baseline SYN scan (`-sS`) and the ACK scan (`-sA`) to confirm which ports are genuinely filtered versus simply closed.
+- Use `--packet-trace` to verify that decoy (`-D`), spoofed-source (`-S`), and `--source-port` packets are actually leaving your system as intended.
+- Re-run a scan from a second source IP/VPS to confirm whether an IDS/IPS is blocking based on the origin address.
+
 ## Related Notes
 
-- [[Nmap Cheetsheet]]
+- [[Nmap Cheatsheet]]
 - [[Nmap Scripting Engine (NSE)]]
 - [[Modern Stealth]]
