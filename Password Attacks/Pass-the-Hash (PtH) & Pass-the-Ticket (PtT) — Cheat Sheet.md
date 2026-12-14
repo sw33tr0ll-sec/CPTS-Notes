@@ -465,17 +465,17 @@ Controls that actually break these paths: NTLM disabled or restricted via `Restr
 
 ## 11. Pitfalls & Troubleshooting
 
-| Symptom | Cause |
-| --- | --- |
-| `STATUS_LOGON_FAILURE` with a valid hash | Local account + UAC restrictions → set `LocalAccountTokenFilterPolicy` |
-| Auth succeeds, command execution denied | Account isn't local admin / not in `Remote Management Users` |
-| `Access Denied` on a second hop | Type 3 logon has no delegated creds → PtT with a forwarded TGT, or pivot |
-| `KRB_AP_ERR_SKEW` | Clock drift >5 min |
-| Ticket loads, everything still denied | Wrong SPN, expired ticket, or ticket for a different service class |
-| `sekurlsa::ekeys` shows only `des_cbc_md4` | Known Mimikatz/Win10 bug — use Rubeus |
-| `impacket-wmiexec -k` hangs | Missing/invalid `KRB5CCNAME`, or SPN mismatch (`-k` needs a valid ccache, not a hash) |
-| RDP `pth` refused | Restricted Admin disabled on target |
-| WinRM 5985 closed | WinRM not enabled — PtH can't fix that |
+| Symptom                                    | Cause                                                                                 |
+| ------------------------------------------ | ------------------------------------------------------------------------------------- |
+| `STATUS_LOGON_FAILURE` with a valid hash   | Local account + UAC restrictions → set `LocalAccountTokenFilterPolicy`                |
+| Auth succeeds, command execution denied    | Account isn't local admin / not in `Remote Management Users`                          |
+| `Access Denied` on a second hop            | Type 3 logon has no delegated creds → PtT with a forwarded TGT, or pivot              |
+| `KRB_AP_ERR_SKEW`                          | Clock drift >5 min                                                                    |
+| Ticket loads, everything still denied      | Wrong SPN, expired ticket, or ticket for a different service class                    |
+| `sekurlsa::ekeys` shows only `des_cbc_md4` | Known Mimikatz/Win10 bug — use Rubeus                                                 |
+| `impacket-wmiexec -k` hangs                | Missing/invalid `KRB5CCNAME`, or SPN mismatch (`-k` needs a valid ccache, not a hash) |
+| RDP `pth` refused                          | Restricted Admin disabled on target                                                   |
+| WinRM 5985 closed                          | WinRM not enabled — PtH can't fix that                                                |
 
 ---
 
