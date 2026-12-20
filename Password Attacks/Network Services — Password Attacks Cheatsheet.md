@@ -17,7 +17,7 @@ tags:
 
 Reference for brute-forcing, password spraying, and authenticating to common remote services (WinRM, SSH, RDP, SMB).
 
-**Related:** [[Password Attacks - Assessment Cheatsheet|Password Attacks - Assessment Cheatsheet]] · [[Pass-the-Hash (PtH) & Pass-the-Ticket (PtT) — Cheat Sheet]] · [[Extracting Passwords From The Network]] · [[Password Cracking Cheatsheet|Password Cracking Cheatsheet]]
+**Related:** [[Password Attacks - Assessment Cheatsheet|Password Attacks - Assessment Cheatsheet]] · [[Pass-the-Hash (PtH), Pass-the-Ticket (PtT) & Pass The Certificate — Cheat Sheet]] · [[Extracting Passwords From The Network]] · [[Password Cracking Cheatsheet|Password Cracking Cheatsheet]]
 
 ## Quick Reference: Protocols & Ports
 
@@ -30,7 +30,7 @@ Reference for brute-forcing, password spraying, and authenticating to common rem
 
 ## WinRM & Evil-WinRM
 
-For NTLM-hash-based WinRM access and lateral movement options, see [[Pass-the-Hash (PtH) & Pass-the-Ticket (PtT) — Cheat Sheet]].
+For NTLM-hash-based WinRM access and lateral movement options, see [[Pass-the-Hash (PtH), Pass-the-Ticket (PtT) & Pass The Certificate — Cheat Sheet]].
 
 ### Installation of NetExec
 

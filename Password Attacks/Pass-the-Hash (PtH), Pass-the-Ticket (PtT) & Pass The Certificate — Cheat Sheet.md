@@ -1,7 +1,9 @@
 ---
 module: Password Attacks
 category: cheatsheet
-os: [linux, windows]
+os:
+  - linux
+  - windows
 tags:
   - cpts
   - password-attacks
@@ -11,9 +13,10 @@ tags:
   - kerberos
   - ntlm
   - lateral-movement
+  - pass-the-certificate
 ---
 
-# Pass-the-Hash (PtH) & Pass-the-Ticket (PtT) Cheat Sheet
+# Pass-the-Hash (PtH), Pass-the-Ticket (PtT) & Pass the Certificate Cheat Sheet
 
 > **Scope:** lateral movement and credential reuse in Active Directory. Placeholders: `$HASH`, `$TARGET`, `$USER`, `$DOMAIN`, `$KEYTAB`, `$CCACHE`.
 
@@ -28,6 +31,8 @@ tags:
 **Pass-the-Ticket** ([T1550.003](https://attack.mitre.org/techniques/T1550/003/)): reuse a stolen Kerberos ticket (TGT or service ticket) to move laterally instead of an NTLM hash.
 
 **Pass-the-Key / OverPass-the-Hash**: convert a Kerberos key (RC4/HMAC-MD5, AES128, AES256) into a full TGT. Kerberos-native, so it survives environments where NTLM is disabled — and it looks like normal Kerberos traffic on the wire.
+
+**Pass-the-Certificate**: [PKINIT](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-pkca/d0cf1763-3541-4008-a75f-a577fa5e8c5b), short for `Public Key Cryptography for Initial Authentication`, is an extension of the Kerberos protocol that enables the use of public key cryptography during the initial authentication exchange. It is typically used to support user logons via smart cards, which store the private keys. `Pass-the-Certificate` refers to the technique of using X.509 certificates to successfully obtain `Ticket Granting Tickets (TGTs)`. This method is used primarily alongside [attacks against Active Directory Certificate Services (AD CS)](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf), as well as in [Shadow Credential](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/f70afbcc-780e-4d91-850c-cfadce5bb15c) attacks.
 
 Three practical rules that govern all of the below:
 
