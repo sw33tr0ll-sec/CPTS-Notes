@@ -20,7 +20,7 @@ tags:
 
 # Pass-the-Hash (PtH), Pass-the-Ticket (PtT) & Pass the Certificate Cheat Sheet
 
-> **Scope:** lateral movement and credential reuse in Active Directory. Placeholders: `$HASH`, `$TARGET`, `$USER`, `$DOMAIN`, `$KEYTAB`, `$CCACHE`; §10 adds `$DC`, `$PFX`, `$PFXPASS`, `$CA`, `$TEMPLATE` plus per-target names (`$HOST`, `$VICTIM`, `$CA_HOST`).
+> **Scope:** lateral movement and credential reuse in Active Directory. Placeholders: `$HASH`, `$TARGET`, `$USER`, `$DOMAIN`, `$KEYTAB`, `$CCACHE`; the Pass the Certificate section adds `$DC`, `$PFX`, `$PFXPASS`, `$CA`, `$TEMPLATE` plus per-target names (`$HOST`, `$VICTIM`, `$CA_HOST`).
 
 **Related:** [[Windows — Password Attacks Cheatsheet]] · [[Linux — Password Attacks Cheatsheet]] · [[Network Services — Password Attacks Cheatsheet]] · [[Password Attacks - Assessment Cheatsheet|Password Attacks - Assessment Cheatsheet]]
 
@@ -34,7 +34,7 @@ tags:
 
 **Pass-the-Key / OverPass-the-Hash**: convert a Kerberos key (RC4/HMAC-MD5, AES128, AES256) into a full TGT. Kerberos-native, so it survives environments where NTLM is disabled — and it looks like normal Kerberos traffic on the wire.
 
-**Pass-the-Certificate**: [PKINIT](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-pkca/d0cf1763-3541-4008-a75f-a577fa5e8c5b), short for `Public Key Cryptography for Initial Authentication`, is an extension of the Kerberos protocol that enables the use of public key cryptography during the initial authentication exchange. It is typically used to support user logons via smart cards, which store the private keys. `Pass-the-Certificate` refers to the technique of using X.509 certificates to successfully obtain `Ticket Granting Tickets (TGTs)`. This method is used primarily alongside [attacks against Active Directory Certificate Services (AD CS)](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf), as well as in [Shadow Credential](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/f70afbcc-780e-4d91-850c-cfadce5bb15c) attacks. In short: **certificate + private key → PKINIT AS-REQ → TGT → ordinary PtT** (§10). The certificate must contain an authentication EKU and map to an AD identity, and the KDC must support PKINIT; if it doesn't, the same cert can often authenticate to LDAPS over Schannel instead (§10.5).
+**Pass-the-Certificate**: [PKINIT](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-pkca/d0cf1763-3541-4008-a75f-a577fa5e8c5b), short for `Public Key Cryptography for Initial Authentication`, is an extension of the Kerberos protocol that enables the use of public key cryptography during the initial authentication exchange. It is typically used to support user logons via smart cards, which store the private keys. `Pass-the-Certificate` refers to the technique of using X.509 certificates to successfully obtain `Ticket Granting Tickets (TGTs)`. This method is used primarily alongside [attacks against Active Directory Certificate Services (AD CS)](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf), as well as in [Shadow Credential](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/f70afbcc-780e-4d91-850c-cfadce5bb15c) attacks. In short: **certificate + private key → PKINIT AS-REQ → TGT → ordinary PtT**. The certificate must contain an authentication EKU and map to an AD identity, and the KDC must support PKINIT; if it doesn't, the same cert can often authenticate to LDAPS over Schannel instead.
 
 Three practical rules that govern all of the below:
 
@@ -456,14 +456,14 @@ unset KRB5CCNAME
 
 ## 10. Pass the Certificate
 
-**Pass-the-Certificate (PtC)**: a certificate **with its private key** is a credential. PKINIT turns it into a TGT, after which you are back in ordinary PtT territory (§7). Certificate sources: AD CS template abuse (§10.1), NTLM relay to web enrollment (§10.2), Shadow Credentials (§10.4), a PFX/key found on disk, or a forged Golden Certificate from a compromised CA. Theft/forgery maps to [T1649](https://attack.mitre.org/techniques/T1649/); reuse maps to [T1550.003](https://attack.mitre.org/techniques/T1550/003/).
+**Pass-the-Certificate (PtC)**: a certificate **with its private key** is a credential. PKINIT turns it into a TGT, after which you are back in ordinary Pass-the-Ticket territory. Certificate sources: AD CS template abuse, NTLM relay to web enrollment, Shadow Credentials, a PFX/key found on disk, or a forged Golden Certificate from a compromised CA. Theft/forgery maps to [T1649](https://attack.mitre.org/techniques/T1649/); reuse maps to [T1550.003](https://attack.mitre.org/techniques/T1550/003/).
 
 Requirements — check these before debugging the tool:
 
 - **EKU**: Client Auth (`1.3.6.1.5.5.7.3.2`), Smart Card Logon (`1.3.6.1.4.1.311.20.2.2`), PKINIT Client Auth (`1.3.6.1.5.2.3.4`), or Any Purpose (`2.5.29.37.0`).
 - **Identity mapping**: users via `SAN:UPN`, machines via `SAN:dNSName`. On domains enforcing [KB5014754](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b4fde8f) strong binding, the cert also needs the SID extension `1.3.6.1.4.1.311.25.2` — a UPN-only cert can be rejected.
-- **KDC support**: the DC needs its own cert with Smart Card Logon EKU. No PKINIT → `KDC_ERR_PADATA_TYPE_NOSUPP` → §10.5.
-- Clock skew <5 min, as everywhere else (§9).
+- **KDC support**: the DC needs its own cert with Smart Card Logon EKU. No PKINIT → `KDC_ERR_PADATA_TYPE_NOSUPP` → use the Schannel/LDAPS path at the end of this section.
+- Clock skew <5 min, as everywhere else in this sheet.
 
 ### 10.1 Certificate first: AD CS enrollment abuse
 
@@ -573,7 +573,7 @@ python3 PKINITtools/gets4uticket.py \
 ```bash
 python3 pywhisker.py -d "$DOMAIN" -u "$USER" -p "$PASS" --dc-ip "$DC" \
   --target "$VICTIM" --action add --filename "$PFX_BASENAME" -P "$PFXPASS"
-# -> <PFX_BASENAME>.pfx ; then §10.3 with $VICTIM as $IDENTITY
+# -> <PFX_BASENAME>.pfx ; then exchange it for a TGT as $VICTIM using the PKINIT commands below
 ```
 
 **Certipy v5** does add + PKINIT + hash recovery in one command:
@@ -583,7 +583,7 @@ certipy shadow -u "$USER@$DOMAIN" -p "$PASS" -dc-ip "$DC" -account "$VICTIM" aut
 # -> victim.ccache + NT hash
 ```
 
-Set `KRB5CCNAME` and continue with PtH/PtT (§4, §7). Clean up — this attribute persists and is a loud indicator:
+Set `KRB5CCNAME` and continue with the PtH/PtT tooling described earlier in this sheet. Clean up — this attribute persists and is a loud indicator:
 
 ```bash
 python3 pywhisker.py -d "$DOMAIN" -u "$USER" -p "$PASS" --dc-ip "$DC" \
@@ -649,11 +649,11 @@ Controls that actually break these paths: NTLM disabled or restricted via `Restr
 | `impacket-wmiexec -k` hangs                | Missing/invalid `KRB5CCNAME`, or SPN mismatch (`-k` needs a valid ccache, not a hash)                      |
 | RDP `pth` refused                          | Restricted Admin disabled on target                                                                        |
 | WinRM 5985 closed                          | WinRM not enabled — PtH can't fix that                                                                     |
-| `KDC_ERR_PADATA_TYPE_NOSUPP`               | KDC has no PKINIT support / DC cert lacks Smart Card Logon EKU → §10.5 (Schannel)                          |
+| `KDC_ERR_PADATA_TYPE_NOSUPP`               | KDC has no PKINIT support / DC cert lacks Smart Card Logon EKU → use the Schannel/LDAPS path                          |
 | "No certificate templates could be found"  | Wrong `--template` for the relayed principal — `DomainController` for a DC, `Computer` for a member server |
 | Printer bug produces no callback           | Spooler disabled or SMB signing enforced → PetitPotam / Coercer                                            |
 | `Error detecting the version of libcrypto` | PKINITtools dependency — `pip3 install -I git+https://github.com/wbond/oscrypto.git`                       |
-| PKINIT fails on a valid-looking cert       | Missing auth EKU, UPN/dNSName/SID mismapping, or clock skew (§10)                                          |
+| PKINIT fails on a valid-looking cert       | Missing auth EKU, UPN/dNSName/SID mismapping, or clock skew — see the Pass the Certificate requirements above                                          |
 | PFX rejected by `gettgtpkinit.py`/Rubeus   | Wrong `-pfx-pass`/`/password`, or base64 supplied where a file is expected                                 |
 
 ---
