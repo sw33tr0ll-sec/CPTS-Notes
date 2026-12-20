@@ -594,7 +594,7 @@ Note: user objects cannot edit their own `msDS-KeyCredentialLink`, but computer 
 
 ### 10.5 No PKINIT? Authenticate with Schannel/LDAPS
 
-Some DCs won't do PKINIT (typically the DC cert lacks Smart Card Logon EKU). LDAP(S) still supports certificate authentication via Schannel. [PassTheCert](https://github.com/AlmondOffSec/PassTheCert) authenticates to LDAPS with a cert and performs directory actions ([details](https://offsec.almond.consulting/authenticating-with-certificates-when-pkinit-is-not-supported.html)); this is beyond this module's scope.
+Some DCs won't do PKINIT (typically the DC cert lacks Smart Card Logon EKU). LDAP(S) still supports certificate authentication via Schannel. [PassTheCert](https://github.com/AlmondOffSec/PassTheCert) authenticates to LDAPS with a cert and performs directory actions ([details](https://offsec.almond.consulting/authenticating-with-certificates-when-pkinit-is-not-supported.html));
 
 ```bash
 # Split the PFX into a certificate and a key
