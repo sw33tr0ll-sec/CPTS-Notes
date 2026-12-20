@@ -75,27 +75,32 @@ High-level workflow checklist for the Password Attacks module. Use the linked ch
 - [ ] Harvest saved creds where possible (`cmdkey /list`, `runas /savecred`, browser/DPAPI material).
 
 ### SAM / LSA / SECURITY hive dumping (local)
+
 - [ ] If local admin: save registry hives (`reg.exe save hklm\sam`, `hklm\system`, `hklm\security`).
 - [ ] Exfiltrate hives safely (SMB share / controlled transfer).
 - [ ] Extract hashes offline with `secretsdump.py -sam -security -system LOCAL`.
 - [ ] Identify hash types (local NTLM, DCC2/MSCache2) and crack as needed (Hashcat `-m 1000` NTLM, `-m 2100` DCC2).
 
 ### Remote SAM / LSA dumping (authenticated)
+
 - [ ] With valid admin creds/hash: dump SAM/LSA remotely (`nxc smb --sam --lsa --local-auth` / `secretsdump`).
 - [ ] Consider DCSync only when in scope and replication rights are available.
 
 ### LSASS dump & credential extraction
+
 - [ ] If elevated: obtain LSASS memory (`Task Manager` dump, `rundll32 comsvcs.dll MiniDump <PID> <out> full`, or approved tooling).
 - [ ] Exfiltrate dump and parse offline (`pypykatz lsa minidump ...`).
 - [ ] If running on-host with appropriate access: use Mimikatz/approved tool to extract creds/tickets/keys (expect AV/EDR friction).
 - [ ] Look for NTLM hashes, cleartext (if present), Kerberos tickets, DPAPI-related material.
 
 ### DPAPI / browser / app credentials
+
 - [ ] Identify DPAPI-protected material (Chrome/Edge Login Data, Credential Manager blobs, cert/private key stores).
 - [ ] Decrypt with appropriate context (user/master key/SYSTEM as required; `mimikatz dpapi::...`, SharpChrome/DonPAPI/impacket-dpapi as appropriate).
 - [ ] Extract browser-saved credentials where in scope.
 
 ### Windows credential hunting tools / tickets
+
 - [ ] Run targeted tooling as appropriate (`LaZagne.exe all`, Seatbelt/SharpUp/winPEAS contextually, `findstr` searches).
 - [ ] Enumerate Kerberos tickets/keys (`klist`, Rubeus, Mimikatz) for reuse/PtT/Pass-the-Key.
 - [ ] Identify certificates/PFX files and private keys for Pass-the-Certificate opportunities.
