@@ -18,7 +18,7 @@ tags:
 
 Reference for dumping and cracking Windows credentials (SAM/LSA/LSASS/NTDS), extracting DPAPI and Credential Manager secrets, and hunting credentials on Windows hosts and Active Directory.
 
-**Related:** [[Password Cracking Cheatsheet|Password Cracking Cheatsheet]] · [[Pass-the-Hash (PtH), Pass-the-Ticket (PtT) & Pass The Certificate — Cheat Sheet]] · [[Network Services — Password Attacks Cheatsheet]] · [[Extracting Passwords From The Network]] · [[Linux — Password Attacks Cheatsheet]] · [[Password Attacks - Assessment Cheatsheet|Password Attacks - Assessment Cheatsheet]]
+**Related:** [[Password Cracking Cheatsheet|Password Cracking Cheatsheet]] · [[Pass-the-Hash (PtH), Pass-the-Ticket (PtT) & Pass-the-Certificate (PtC) — Cheat Sheet]] · [[Network Services — Password Attacks Cheatsheet]] · [[Extracting Passwords From The Network]] · [[Linux — Password Attacks Cheatsheet]] · [[Password Attacks - Assessment Cheatsheet|Password Attacks - Assessment Cheatsheet]]
 
 ## Registry Hives
 
@@ -94,7 +94,7 @@ DPAPI encrypted credentials can be decrypted manually with tools like Impacket's
 
 ## Remote Dumping & LSA Secrets Considerations
 
-For authenticated remote service access and password spraying options, see [[Network Services — Password Attacks Cheatsheet]]. For PtH/PtT reuse of recovered material, see [[Pass-the-Hash (PtH), Pass-the-Ticket (PtT) & Pass The Certificate — Cheat Sheet]].
+For authenticated remote service access and password spraying options, see [[Network Services — Password Attacks Cheatsheet]]. For PtH/PtT reuse of recovered material, see [[Pass-the-Hash (PtH), Pass-the-Ticket (PtT) & Pass-the-Certificate (PtC) — Cheat Sheet]].
 
 ### Dumping LSA Secrets Remotely
 

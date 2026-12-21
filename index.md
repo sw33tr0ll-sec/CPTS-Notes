@@ -25,7 +25,7 @@ The commands, payloads, and techniques in these notes are for **educational, def
 - [[Network Services — Password Attacks Cheatsheet]]
 - [[Password Cracking Cheatsheet]]
 - [[Extracting Passwords From The Network]]
-- [[Pass-the-Hash (PtH), Pass-the-Ticket (PtT) & Pass The Certificate — Cheat Sheet]]
+- [[Pass-the-Hash (PtH), Pass-the-Ticket (PtT) & Pass-the-Certificate (PtC) — Cheat Sheet]]
 - [[Password Attacks - Assessment Cheatsheet]]
 - [[Basic File Transfer Detection Evasion]]
 - [[Miscellaneous File Transfers — Cheatsheet]]

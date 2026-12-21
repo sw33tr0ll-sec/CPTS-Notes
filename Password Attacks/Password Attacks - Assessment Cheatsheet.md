@@ -15,7 +15,7 @@ tags:
 
 Quick reference for common password-attack workflows: connecting to targets, mutating wordlists, remote attacks, local credential hunting, cracking, and pivoting.
 
-**Related:** [[Network Services — Password Attacks Cheatsheet]] · [[Password Cracking Cheatsheet|Password Cracking Cheatsheet]] · [[Windows — Password Attacks Cheatsheet]] · [[Linux — Password Attacks Cheatsheet]] · [[Extracting Passwords From The Network]] · [[Pass-the-Hash (PtH), Pass-the-Ticket (PtT) & Pass The Certificate — Cheat Sheet]]
+**Related:** [[Network Services — Password Attacks Cheatsheet]] · [[Password Cracking Cheatsheet|Password Cracking Cheatsheet]] · [[Windows — Password Attacks Cheatsheet]] · [[Linux — Password Attacks Cheatsheet]] · [[Extracting Passwords From The Network]] · [[Pass-the-Hash (PtH), Pass-the-Ticket (PtT) & Pass-the-Certificate (PtC) — Cheat Sheet]]
 
 ## Connecting to Target
 

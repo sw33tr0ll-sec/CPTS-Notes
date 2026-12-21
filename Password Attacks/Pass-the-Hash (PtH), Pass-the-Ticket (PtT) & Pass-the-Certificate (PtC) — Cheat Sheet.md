@@ -17,8 +17,7 @@ tags:
   - ad-cs
   - pkinit
 ---
-
-# Pass-the-Hash (PtH), Pass-the-Ticket (PtT) & Pass the Certificate Cheat Sheet
+# Pass-the-Hash (PtH), Pass-the-Ticket (PtT) & Pass-the-Certificate (**PtC**) Cheat Sheet
 
 > **Scope:** lateral movement and credential reuse in Active Directory. Placeholders: `$HASH`, `$TARGET`, `$USER`, `$DOMAIN`, `$KEYTAB`, `$CCACHE`; the Pass the Certificate section adds `$DC`, `$PFX`, `$PFXPASS`, `$CA`, `$TEMPLATE` plus per-target names (`$HOST`, `$VICTIM`, `$CA_HOST`).
 
