@@ -13,7 +13,7 @@ tags:
 
 # Ligolo-ng
 
-Ligolo-ng is a tunnelling and pivoting tool that provides Layer 3 (IP) connectivity through compromised hosts, allowing an attacker to access remote networks reachable from those hosts.
+[Ligolo-ng](https://github.com/nicocha30/ligolo-ng) is a tunnelling and pivoting tool that provides Layer 3 (IP) connectivity through compromised hosts, allowing an attacker to access remote networks reachable from those hosts.
 
 Instead of exposing a SOCKS proxy, Ligolo-ng creates virtual network links using [[TUN Interfaces]], allowing the attacker to route traffic directly into remote networks.
 
