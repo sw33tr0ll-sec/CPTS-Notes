@@ -21,12 +21,12 @@ Reference for brute-forcing, password spraying, and authenticating to common rem
 
 ## Quick Reference: Protocols & Ports
 
-| **Service** | **Default Port(s)** | **Primary Purpose** | **Brute-Force Tools** | **Interactive / Access Clients** |
-| --- | --- | --- | --- | --- |
-| **WinRM** | TCP `5985` (HTTP), `5986` (HTTPS) | Remote Windows management via WS-Management / SOAP / WMI | `netexec winrm` | `evil-winrm` |
-| **SSH** | TCP `22` | Secure remote shell & file transfer (Linux / Windows) | `hydra` (`ssh://`) | `ssh` (OpenSSH) |
-| **RDP** | TCP `3389` | Remote GUI access to Windows hosts (TCP/UDP) | `hydra` (`rdp://`) | `xfreerdp`, Remmina |
-| **SMB** | TCP `445` (CIFS / Samba) | Network file/directory sharing & printing | `hydra` (`smb://`), Metasploit `smb_login`, `netexec smb` | `smbclient`, `netexec smb --shares` |
+| **Service** | **Default Port(s)**               | **Primary Purpose**                                      | **Brute-Force Tools**                                     | **Interactive / Access Clients**    |
+| ----------- | --------------------------------- | -------------------------------------------------------- | --------------------------------------------------------- | ----------------------------------- |
+| **WinRM**   | TCP `5985` (HTTP), `5986` (HTTPS) | Remote Windows management via WS-Management / SOAP / WMI | `netexec winrm`                                           | `evil-winrm`                        |
+| **SSH**     | TCP `22`                          | Secure remote shell & file transfer (Linux / Windows)    | `hydra` (`ssh://`)                                        | `ssh` (OpenSSH)                     |
+| **RDP**     | TCP `3389`                        | Remote GUI access to Windows hosts (TCP/UDP)             | `hydra` (`rdp://`)                                        | `xfreerdp`, Remmina                 |
+| **SMB**     | TCP `445` (CIFS / Samba)          | Network file/directory sharing & printing                | `hydra` (`smb://`), Metasploit `smb_login`, `netexec smb` | `smbclient`, `netexec smb --shares` |
 
 ## WinRM & Evil-WinRM
 
